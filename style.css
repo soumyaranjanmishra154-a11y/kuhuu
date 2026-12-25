@@ -1,0 +1,180 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #520d2e 0%, #1c0513 55%, #0b0107 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Snow & Hearts Background */
+#snow-container, #hearts-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(105vh); }
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -30px;
+  color: #ff69b4;
+  text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+  animation: floatUp linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+/* Glassmorphism Card */
+.container {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 2;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 182, 193, 0.35);
+  border-radius: 28px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 105, 180, 0.12);
+}
+
+.heart-icon {
+  font-size: 2.8rem;
+  margin-bottom: 6px;
+  animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  color: #ffc2e2;
+  text-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #ffb3d9;
+  margin-bottom: 18px;
+}
+
+.countdown-box {
+  display: inline-block;
+  background: rgba(255, 105, 180, 0.18);
+  border: 1px solid rgba(255, 182, 193, 0.35);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.countdown-box strong {
+  color: #ff85c0;
+  margin-left: 6px;
+}
+
+.message {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ffe6f2;
+  font-style: italic;
+  background: rgba(255, 105, 180, 0.1);
+  border-left: 3px solid #ff69b4;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+/* Image Frame */
+.image-frame {
+  background: #f5ebe0;
+  padding: 10px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.image-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.caption {
+  margin-top: 8px;
+  color: #520d2e;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+/* Button */
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff4d94, #ff85c0);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255, 77, 148, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 77, 148, 0.7);
+}
+
+.hug-msg {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #ffc2e2;
+  min-height: 20px;
+}
+
+@media (max-width: 480px) {
+  .title { font-size: 2.3rem; }
+  .glass-card { padding: 24px 16px; }
+}
+
